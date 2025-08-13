@@ -1,0 +1,6 @@
+@TerenOs.Api_HostAddress = http://localhost:5230
+
+GET {{TerenOs.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

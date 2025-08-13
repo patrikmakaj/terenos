@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "3OXwtKx6oXN9Tqwnd6rLs3YnCi1/er9MpeA+SSwDAAw=",
+  "Source": "TerenOs.Api",
+  "BasePath": "_content/TerenOs.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
