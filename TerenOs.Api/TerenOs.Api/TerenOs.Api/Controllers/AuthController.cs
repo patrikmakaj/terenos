@@ -69,9 +69,11 @@ namespace TerenOs.Api.Controllers
             {
                 new Claim(JwtRegisteredClaimNames.Sub, u.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, u.Email),
+                new Claim(ClaimTypes.NameIdentifier, u.Id.ToString()), 
                 new Claim(ClaimTypes.Name, u.Username),
                 new Claim(ClaimTypes.Role, u.Role)
             };
+
 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var token = new JwtSecurityToken(issuer, audience, claims, expires: expires, signingCredentials: creds);

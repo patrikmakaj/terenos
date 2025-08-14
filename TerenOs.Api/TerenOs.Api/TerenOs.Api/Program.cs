@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using TerenOs.Api.Data;
-using TerenOs.Api.Models; // zbog User entiteta
+using TerenOs.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,10 +16,10 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<TerenOsDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
-// 2) Identity helpers (hashiranje lozinki)
+// 2) Identity helpers
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
-// 3) CORS (prilagodi origin za tvoj iOS/web frontend)
+// 3) CORS
 const string CorsPolicyName = "AppCors";
 builder.Services.AddCors(opt =>
 {
@@ -34,7 +34,7 @@ builder.Services.AddCors(opt =>
 var jwtSection = builder.Configuration.GetSection("Jwt");
 var jwtIssuer = jwtSection["Issuer"];
 var jwtAudience = jwtSection["Audience"];
-var jwtKey = jwtSection["Key"];      // snažan, dugačak key u appsettings.Development.json/user-secrets
+var jwtKey = jwtSection["Key"];
 var keyBytes = Encoding.UTF8.GetBytes(jwtKey!);
 
 builder.Services
@@ -53,21 +53,20 @@ builder.Services
             ValidateAudience = true,
             ValidateIssuerSigningKey = true,
             ValidateLifetime = true,
-
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtAudience,
             IssuerSigningKey = new SymmetricSecurityKey(keyBytes),
-            ClockSkew = TimeSpan.FromMinutes(1) // stroža provjera exp
+            ClockSkew = TimeSpan.FromMinutes(1)
         };
     });
 
-// 5) Authorization (role-based + named policy)
+// 5) Authorization
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
 });
 
-// 6) Controllers + Swagger (s JWT supportom)
+// 6) Controllers (global auth filter je ok; koristi [AllowAnonymous] gdje treba)
 builder.Services.AddControllers(options =>
 {
     var policy = new AuthorizationPolicyBuilder()
@@ -76,7 +75,7 @@ builder.Services.AddControllers(options =>
     options.Filters.Add(new AuthorizeFilter(policy));
 });
 
-app.MapControllers();
+// 7) Swagger/Minimal APIs EXPLORER — MORA biti prije Build()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -106,6 +105,7 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
+// 8) Auto-migracije & seed admina
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<TerenOsDbContext>();
@@ -128,7 +128,7 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-
+// 9) Middleware redoslijed
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -136,12 +136,10 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// Redoslijed middlewara je bitan:
 app.UseCors(CorsPolicyName);
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapControllers(); // mapiranje samo jednom
 
 app.Run();

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TerenOs.Api.Data;
@@ -31,6 +32,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<Court>> PostCourt(Court court)
         {
             _context.Courts.Add(court);
@@ -39,6 +41,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> PutCourt(int id, Court court)
         {
             if (id != court.Id) return BadRequest();
@@ -48,6 +51,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteCourt(int id)
         {
             var court = await _context.Courts.FindAsync(id);

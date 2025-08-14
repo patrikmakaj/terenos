@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TerenOs.Api.Data;
@@ -31,6 +32,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<Timeslot>> PostTimeslot(Timeslot timeslot)
         {
             _context.Timeslots.Add(timeslot);
@@ -39,6 +41,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> PutTimeslot(int id, Timeslot timeslot)
         {
             if (id != timeslot.Id) return BadRequest();
@@ -48,6 +51,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteTimeslot(int id)
         {
             var timeslot = await _context.Timeslots.FindAsync(id);

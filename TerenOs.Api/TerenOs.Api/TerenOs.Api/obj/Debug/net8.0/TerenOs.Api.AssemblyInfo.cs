@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TerenOs.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+979c7cba93235614e86ec23da5e0f58a9aa9f184")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16c6b1e9be8ed2d6ad32046ab1fb14fdfefd7467")]
 [assembly: System.Reflection.AssemblyProductAttribute("TerenOs.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TerenOs.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

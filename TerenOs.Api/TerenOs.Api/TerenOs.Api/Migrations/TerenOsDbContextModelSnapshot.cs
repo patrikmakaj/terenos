@@ -22,35 +22,7 @@ namespace TerenOs.Api.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("TerenOs.Api.Models.Court", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<bool>("IsAvailable")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("Location")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Courts");
-                });
-
-            modelBuilder.Entity("TerenOs.Api.Models.Reservation", b =>
+            modelBuilder.Entity("Reservation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -85,6 +57,34 @@ namespace TerenOs.Api.Migrations
                     b.ToTable("Reservations");
                 });
 
+            modelBuilder.Entity("TerenOs.Api.Models.Court", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Courts");
+                });
+
             modelBuilder.Entity("TerenOs.Api.Models.Timeslot", b =>
                 {
                     b.Property<int>("Id")
@@ -93,6 +93,12 @@ namespace TerenOs.Api.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Active")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("CourtId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("End")
                         .HasColumnType("datetime(6)");
 
@@ -100,6 +106,8 @@ namespace TerenOs.Api.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CourtId");
 
                     b.ToTable("Timeslots");
                 });
@@ -151,7 +159,7 @@ namespace TerenOs.Api.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("TerenOs.Api.Models.Reservation", b =>
+            modelBuilder.Entity("Reservation", b =>
                 {
                     b.HasOne("TerenOs.Api.Models.Court", "Court")
                         .WithMany("Reservations")
@@ -178,9 +186,22 @@ namespace TerenOs.Api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("TerenOs.Api.Models.Timeslot", b =>
+                {
+                    b.HasOne("TerenOs.Api.Models.Court", "Court")
+                        .WithMany("Timeslots")
+                        .HasForeignKey("CourtId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Court");
+                });
+
             modelBuilder.Entity("TerenOs.Api.Models.Court", b =>
                 {
                     b.Navigation("Reservations");
+
+                    b.Navigation("Timeslots");
                 });
 
             modelBuilder.Entity("TerenOs.Api.Models.Timeslot", b =>

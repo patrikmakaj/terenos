@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TerenOs.Api.Data;
@@ -17,6 +18,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<ActionResult<IEnumerable<Reservation>>> GetReservations()
         {
             return await _context.Reservations
@@ -27,6 +29,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<ActionResult<Reservation>> GetReservation(int id)
         {
             var reservation = await _context.Reservations
@@ -40,14 +43,49 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<ActionResult<Reservation>> PostReservation(Reservation reservation)
         {
+            // userId iz tokena
+            var uidStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (!int.TryParse(uidStr, out var uid)) return Unauthorized();
+
+            // učitati timeslot s courtom
+            var timeslot = await _context.Timeslots
+                .Include(t => t.Court)
+                .FirstOrDefaultAsync(t => t.Id == reservation.TimeslotId);
+
+            if (timeslot == null) return BadRequest("Timeslot not found.");
+
+            if (!timeslot.Active || !timeslot.Court.Active)
+                return BadRequest("Court/timeslot inactive.");
+
+            reservation.CourtId = timeslot.CourtId;
+
+            var overlaps = await _context.Reservations.AnyAsync(r =>
+                r.CourtId == timeslot.CourtId &&
+                r.Status == "Active" &&
+                r.Timeslot.Start < timeslot.End &&
+                timeslot.Start < r.Timeslot.End);
+
+            if (overlaps) return Conflict("Time is already reserved.");
+
+            reservation.UserId = uid;
+            reservation.Status = "Active";
+            reservation.CreatedAt = DateTime.UtcNow;
+
             _context.Reservations.Add(reservation);
             await _context.SaveChangesAsync();
+
             return CreatedAtAction(nameof(GetReservation), new { id = reservation.Id }, reservation);
         }
 
+
+
+
+
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<IActionResult> PutReservation(int id, Reservation reservation)
         {
             if (id != reservation.Id) return BadRequest();
@@ -57,6 +95,7 @@ namespace TerenOs.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<IActionResult> DeleteReservation(int id)
         {
             var reservation = await _context.Reservations.FindAsync(id);
