@@ -12,8 +12,8 @@ namespace TerenOs.Api.Models
         public bool Active { get; set; } = true;
 
         public int CourtId { get; set; }
-        public Court Court { get; set; } = null!;
+        public Court? Court { get; set; } = null!;
 
-        public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+        public ICollection<Reservation>? Reservations { get; set; } = new List<Reservation>();
     }
 }

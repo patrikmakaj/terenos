@@ -44,23 +44,18 @@ namespace TerenOs.Api.Controllers
 
         [HttpPost]
         [Authorize]
-        public async Task<ActionResult<Reservation>> PostReservation(Reservation reservation)
+        public async Task<ActionResult<Reservation>> PostReservation(CreateReservationRequest dto)
         {
-            // userId iz tokena
             var uidStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-            if (!int.TryParse(uidStr, out var uid)) return Unauthorized();
+            if (!int.TryParse(uidStr, out var uid))
+                return Unauthorized();
 
-            // učitati timeslot s courtom
             var timeslot = await _context.Timeslots
                 .Include(t => t.Court)
-                .FirstOrDefaultAsync(t => t.Id == reservation.TimeslotId);
+                .FirstOrDefaultAsync(t => t.Id == dto.TimeslotId);
 
             if (timeslot == null) return BadRequest("Timeslot not found.");
-
-            if (!timeslot.Active || !timeslot.Court.Active)
-                return BadRequest("Court/timeslot inactive.");
-
-            reservation.CourtId = timeslot.CourtId;
+            if (!timeslot.Active || !timeslot.Court.Active) return BadRequest("Court/timeslot inactive.");
 
             var overlaps = await _context.Reservations.AnyAsync(r =>
                 r.CourtId == timeslot.CourtId &&
@@ -70,9 +65,14 @@ namespace TerenOs.Api.Controllers
 
             if (overlaps) return Conflict("Time is already reserved.");
 
-            reservation.UserId = uid;
-            reservation.Status = "Active";
-            reservation.CreatedAt = DateTime.UtcNow;
+            var reservation = new Reservation
+            {
+                UserId = uid,
+                CourtId = timeslot.CourtId,
+                TimeslotId = dto.TimeslotId,
+                Status = "Active",
+                CreatedAt = DateTime.UtcNow
+            };
 
             _context.Reservations.Add(reservation);
             await _context.SaveChangesAsync();
