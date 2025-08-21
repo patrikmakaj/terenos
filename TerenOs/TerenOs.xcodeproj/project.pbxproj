@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		5FDFCD022E577BEB00BECD2F /* TerenOs.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TerenOs.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FDFCD022E577BEB00BECD2F /* TerenOs.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = TerenOs.app; path = /Users/patrik/Documents/TerenOs/TerenOs/build/Debug/TerenOs.app; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,7 +40,6 @@
 		5FDFCD032E577BEB00BECD2F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5FDFCD022E577BEB00BECD2F /* TerenOs.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";

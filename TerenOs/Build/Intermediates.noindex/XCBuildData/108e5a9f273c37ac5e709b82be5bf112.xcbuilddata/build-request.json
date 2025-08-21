@@ -1,0 +1,58 @@
+{
+  "buildCommand" : {
+    "command" : "preview",
+    "style" : "xojit"
+  },
+  "buildDescriptionID" : "69ff482bba5c5e795cbe53098221a779",
+  "configuredTargets" : [
+    {
+      "guid" : "72880a93219ff65d8e2aef34e2e1dcd02edf84910e84f8cbbe7ae0083d995430"
+    }
+  ],
+  "containerPath" : "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs.xcodeproj",
+  "continueBuildingAfterErrors" : true,
+  "dependencyScope" : "workspace",
+  "enableIndexBuildArena" : false,
+  "hideShellScriptEnvironment" : false,
+  "parameters" : {
+    "action" : "build",
+    "activeArchitecture" : "arm64",
+    "activeRunDestination" : {
+      "disableOnlyActiveArch" : false,
+      "platform" : "macosx",
+      "sdk" : "macosx15.2",
+      "sdkVariant" : "macos",
+      "supportedArchitectures" : [
+        "arm64e",
+        "arm64",
+        "x86_64"
+      ],
+      "targetArchitecture" : "arm64"
+    },
+    "arenaInfo" : {
+      "buildIntermediatesPath" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex",
+      "buildProductsPath" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Products",
+      "derivedDataPath" : "/Users/patrik/Library/Developer/Xcode/DerivedData",
+      "indexDataStoreFolderPath" : "/Users/patrik/Library/Developer/Xcode/DerivedData/TerenOs-dyllevseifnusxdwjkpaejhfqckm/Index.noindex/DataStore",
+      "indexEnableDataStore" : true,
+      "indexPCHPath" : "/Users/patrik/Library/Developer/Xcode/DerivedData/TerenOs-dyllevseifnusxdwjkpaejhfqckm/Index.noindex/PrecompiledHeaders",
+      "pchPath" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/PrecompiledHeaders"
+    },
+    "configurationName" : "Debug",
+    "overrides" : {
+      "synthesized" : {
+        "table" : {
+          "ENABLE_PREVIEWS" : "NO",
+          "ENABLE_XOJIT_PREVIEWS" : "YES",
+          "ONLY_ACTIVE_ARCH" : "YES"
+        }
+      }
+    }
+  },
+  "schemeCommand" : "launch",
+  "showNonLoggedProgress" : true,
+  "useDryRun" : false,
+  "useImplicitDependencies" : true,
+  "useLegacyBuildLocations" : false,
+  "useParallelTargets" : true
+}
