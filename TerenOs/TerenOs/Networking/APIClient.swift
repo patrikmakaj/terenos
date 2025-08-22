@@ -1,0 +1,99 @@
+// Networking/APIClient.swift
+import Foundation
+
+enum APIError: Error { case badStatus(Int), decoding, noToken }
+
+final class APIClient {
+    static let shared = APIClient()
+    private init() {}
+
+    private static let iso8601Fractional: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f
+    }()
+    private static let iso8601NoFrac: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        return f
+    }()
+    private static let rfc3339: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(secondsFromGMT: 0)
+        // primjer: 2025-08-15 15:23:56 (bez 'T' i bez 'Z')
+        f.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return f
+    }()
+
+    private let decoder: JSONDecoder = {
+        let d = JSONDecoder()
+        d.dateDecodingStrategy = .custom { dec in
+            let container = try dec.singleValueContainer()
+            if let secs = try? container.decode(Double.self) {
+                // fallback ako backend vrati epoch sekunde
+                return Date(timeIntervalSince1970: secs)
+            }
+            let s = try container.decode(String.self)
+
+            if let dt = APIClient.iso8601Fractional.date(from: s) { return dt }
+            if let dt = APIClient.iso8601NoFrac.date(from: s)      { return dt }
+            if let dt = APIClient.rfc3339.date(from: s)            { return dt }
+
+            throw DecodingError.dataCorruptedError(in: container,
+                debugDescription: "Unsupported date format: \(s)")
+        }
+        return d
+    }()
+
+    private let encoder: JSONEncoder = {
+        let e = JSONEncoder()
+        e.dateEncodingStrategy = .iso8601
+        return e
+    }()
+
+    private func request(_ path: String,
+                         method: String = "GET",
+                         body: (any Encodable)? = nil,
+                         authorized: Bool = false) throws -> URLRequest {
+        let base = URL(string: "http://127.0.0.1:5230/api")!
+        var req = URLRequest(url: base.appendingPathComponent(path))
+        req.httpMethod = method
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let body {
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try encoder.encode(AnyEncodable(body))
+        }
+        if authorized {
+            guard !AuthStore.shared.token.isEmpty else { throw APIError.noToken }
+            let token = AuthStore.shared.token
+            req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
+        return req
+    }
+
+    private func ensureOK(_ resp: URLResponse) throws {
+        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        if !(200..<300).contains(code) { throw APIError.badStatus(code) }
+    }
+
+    func get<T: Decodable>(_ path: String, authorized: Bool = false) async throws -> T {
+        let req = try request(path, authorized: authorized)
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        try ensureOK(resp)
+        return try decoder.decode(T.self, from: data)
+    }
+
+    func post<T: Decodable>(_ path: String, body: some Encodable, authorized: Bool = false) async throws -> T {
+        let req = try request(path, method: "POST", body: body, authorized: authorized)
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        try ensureOK(resp)
+        return try decoder.decode(T.self, from: data)
+    }
+}
+
+private struct AnyEncodable: Encodable {
+    private let encodeFunc: (Encoder) throws -> Void
+    init<T: Encodable>(_ wrapped: T) { encodeFunc = wrapped.encode }
+    func encode(to encoder: Encoder) throws { try encodeFunc(encoder) }
+}

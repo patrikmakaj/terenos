@@ -1,17 +1,16 @@
-//
-//  TerenOsApp.swift
-//  TerenOs
-//
-//  Created by Patrik Makaj on 21.08.2025..
-//
-
 import SwiftUI
 
 @main
 struct TerenOsApp: App {
+    @ObservedObject var auth = AuthStore.shared
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if auth.isAuthenticated {
+                CourtsView()
+            } else {
+                LoginView()
+            }
         }
     }
 }
