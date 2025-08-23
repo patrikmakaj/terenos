@@ -4,18 +4,18 @@
     "Localizable": [
       {
         "comment": "",
-        "key": "Termini",
+        "key": "Timeslots",
         "location": {
           "startingColumn": 26,
-          "startingLine": 40
+          "startingLine": 26
         }
       },
       {
         "comment": "",
-        "key": "Rezerviraj",
+        "key": "Reserve",
         "location": {
           "startingColumn": 24,
-          "startingLine": 29
+          "startingLine": 16
         }
       },
       {
@@ -23,15 +23,15 @@
         "key": "%@ – %@",
         "location": {
           "startingColumn": 26,
-          "startingLine": 25
+          "startingLine": 12
         }
       },
       {
         "comment": "",
         "key": "",
         "location": {
-          "startingColumn": 28,
-          "startingLine": 43
+          "startingColumn": 24,
+          "startingLine": 28
         }
       }
     ]

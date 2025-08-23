@@ -5,56 +5,36 @@ struct TimeslotsView: View {
     @State private var date = Date()
     @StateObject private var vm = TimeslotsViewModel()
 
-    // Formatter za "yyyy-MM-dd" u UTC (backend to očekuje)
-    private let ymd: DateFormatter = {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = TimeZone(secondsFromGMT: 0)
-        f.dateFormat = "yyyy-MM-dd"
-        return f
-    }()
-
     var body: some View {
         List(vm.slots) { s in
             HStack {
                 VStack(alignment: .leading) {
-                    // razbijeno radi bržeg type-checkinga
-                    let startStr = s.start.formatted(date: .omitted, time: .shortened)
-                    let endStr   = s.end.formatted(date: .omitted, time: .shortened)
-                    Text("\(startStr) – \(endStr)")
+                    Text("\(s.start.formatted(date: .omitted, time: .shortened)) – \(s.end.formatted(date: .omitted, time: .shortened))")
                         .font(.headline)
                 }
                 Spacer()
-                Button("Rezerviraj") {
+                Button("Reserve") {
                     Task {
                         if await vm.reserve(timeslotId: s.id) {
-                            await vm.load(courtId: court.id,
-                                          dateISO: ymd.string(from: date))
+                            await vm.load(courtId: court.id, date: date)
                         }
                     }
                 }
                 .buttonStyle(.borderedProminent)
             }
         }
-        .navigationTitle("Termini")
+        .navigationTitle("Timeslots")
         .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                DatePicker("", selection: $date, displayedComponents: .date)
-                    .labelsHidden()
-                    .onChange(of: date) { newValue in
-                        Task { await vm.load(courtId: court.id,
-                                             dateISO: ymd.string(from: newValue)) }
-                    }
-            }
+            DatePicker("", selection: $date, displayedComponents: .date)
+                .labelsHidden()
+                .onChange(of: date) { _, newDate in
+                    Task { await vm.load(courtId: court.id, date: newDate) }
+                }
         }
-        .task {
-            await vm.load(courtId: court.id, dateISO: ymd.string(from: date))
-        }
+        .task { await vm.load(courtId: court.id, date: date) }
         .overlay {
-            if let e = vm.error {
-                Text(e).foregroundColor(.red).padding()
-            }
+            if let e = vm.error { Text(e).foregroundColor(.red).padding() }
         }
     }
 }
+

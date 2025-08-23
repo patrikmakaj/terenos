@@ -4,34 +4,50 @@
     "Localizable": [
       {
         "comment": "",
+        "key": "Try another date.",
+        "location": {
+          "startingColumn": 121,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
         "key": "Date",
         "location": {
           "startingColumn": 24,
-          "startingLine": 15
+          "startingLine": 20
+        }
+      },
+      {
+        "comment": "",
+        "key": "No timeslots",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 26
         }
       },
       {
         "comment": "",
         "key": "Reserve",
         "location": {
-          "startingColumn": 28,
-          "startingLine": 31
+          "startingColumn": 32,
+          "startingLine": 38
         }
       },
       {
         "comment": "",
         "key": "Available",
         "location": {
-          "startingColumn": 41,
-          "startingLine": 26
+          "startingColumn": 45,
+          "startingLine": 33
         }
       },
       {
         "comment": "",
         "key": "Inactive",
         "location": {
-          "startingColumn": 55,
-          "startingLine": 26
+          "startingColumn": 59,
+          "startingLine": 33
         }
       }
     ]

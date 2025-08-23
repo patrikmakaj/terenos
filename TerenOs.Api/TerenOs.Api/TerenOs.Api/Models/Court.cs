@@ -1,7 +1,8 @@
 using System.Collections.Generic;
-
+using System.Text.Json.Serialization;
 namespace TerenOs.Api.Models
 {
+
     public class Court
     {
         public int Id { get; set; }
@@ -10,7 +11,8 @@ namespace TerenOs.Api.Models
         public string Description { get; set; } = "";
         public bool Active { get; set; } = true;
 
-        public ICollection<Timeslot> Timeslots { get; set; } = new List<Timeslot>();
-        public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+        [JsonIgnore] public ICollection<Timeslot> Timeslots { get; set; } = new List<Timeslot>();
+        [JsonIgnore] public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
     }
+
 }

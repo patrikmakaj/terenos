@@ -63,7 +63,9 @@ namespace TerenOs.Api.Controllers
                 await GenerateSlotsAsync(court.Id, startDate, req.Days, from, to, req.SlotMinutes, skipExisting: true);
 
                 await tx.CommitAsync();
-                return CreatedAtAction(nameof(GetCourt), new { id = court.Id }, court);
+                return CreatedAtAction(nameof(GetCourt), new { id = court.Id }, new {
+                    court.Id, court.Name, court.Location, court.Description, court.Active
+                });
             }
             catch (Exception ex)
             {
@@ -132,7 +134,7 @@ namespace TerenOs.Api.Controllers
             return NoContent();
         }
         
-        [HttpGet("courts/{courtId}/timeslots")]
+        [HttpGet("{courtId}/timeslots")]
         public async Task<ActionResult<IEnumerable<Timeslot>>> GetSlots(
             int courtId, [FromQuery] DateOnly? date, [FromQuery] bool onlyFree = true)
         {

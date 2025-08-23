@@ -141,8 +141,18 @@ extension APIClient {
     func generateTimeslots(courtId: Int, _ body: GenerateTimeslotsRequest) async throws -> [Timeslot] {
         try await post("courts/\(courtId)/generate-timeslots", body: body, authorized: true)
     }
-    func getTimeslots(courtId: Int, dateISO: String) async throws -> [Timeslot] {
-        try await get("courts/\(courtId)/timeslots?date=\(dateISO)", authorized: false)
+    func getTimeslots(courtId: Int, dateISO: String, onlyFree: Bool = true) async throws -> [Timeslot] {
+        var comps = URLComponents(string: "http://127.0.0.1:5230/api/Courts/\(courtId)/timeslots")!
+        comps.queryItems = [
+            .init(name: "date", value: dateISO),
+            .init(name: "onlyFree", value: onlyFree ? "true" : "false")
+        ]
+        var req = URLRequest(url: comps.url!)
+        req.httpMethod = "GET"
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        try ensureOK(resp)
+        return try decoder.decode([Timeslot].self, from: data)
     }
 }
 
