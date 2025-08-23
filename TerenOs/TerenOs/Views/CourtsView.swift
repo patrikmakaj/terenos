@@ -9,11 +9,15 @@ struct CourtsView: View {
         NavigationStack {
             List {
                 ForEach(vm.courts) { court in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(court.name).font(.headline)
-                        Text(court.location).font(.subheadline).foregroundStyle(.secondary)
-                        if !court.description.isEmpty {
-                            Text(court.description).font(.footnote).foregroundStyle(.secondary)
+                    NavigationLink {
+                        CourtDetailView(court: court)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(court.name).font(.headline)
+                            Text(court.location).font(.subheadline).foregroundStyle(.secondary)
+                            if !court.description.isEmpty {
+                                Text(court.description).font(.footnote).foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }

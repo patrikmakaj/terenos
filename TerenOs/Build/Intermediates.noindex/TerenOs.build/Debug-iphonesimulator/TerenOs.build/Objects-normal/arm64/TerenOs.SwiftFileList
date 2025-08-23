@@ -1,4 +1,5 @@
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/ContentView.swift
+/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/TimeslotsView.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Models/AuthModels.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/RegisterView.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Helpers/AuthStore.swift
@@ -11,6 +12,8 @@
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Models/Court.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Networking/APIClient.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/CreateCourtView.swift
+/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/ViewModels/CourtsDetailViewModel.swift
+/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/ViewModels/TimeslotsViewModel.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/LoginView.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/ViewModels/LoginViewModel.swift
 /Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/CourtsDetailView.swift

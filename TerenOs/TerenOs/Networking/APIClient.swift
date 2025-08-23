@@ -77,19 +77,45 @@ final class APIClient {
         if !(200..<300).contains(code) { throw APIError.badStatus(code) }
     }
 
-    func get<T: Decodable>(_ path: String, authorized: Bool = false) async throws -> T {
+    func get<T: Decodable>(
+        _ path: String,
+        authorized: Bool = false,
+        decoder: JSONDecoder? = nil
+    ) async throws -> T {
         let req = try request(path, authorized: authorized)
         let (data, resp) = try await URLSession.shared.data(for: req)
         try ensureOK(resp)
-        return try decoder.decode(T.self, from: data)
+        let dec = decoder ?? self.decoder
+        return try dec.decode(T.self, from: data)
     }
 
-    func post<T: Decodable>(_ path: String, body: some Encodable, authorized: Bool = false) async throws -> T {
+    func post<T: Decodable>(
+        _ path: String,
+        body: some Encodable,
+        authorized: Bool = false,
+        decoder: JSONDecoder? = nil
+    ) async throws -> T {
         let req = try request(path, method: "POST", body: body, authorized: authorized)
         let (data, resp) = try await URLSession.shared.data(for: req)
         try ensureOK(resp)
-        return try decoder.decode(T.self, from: data)
+        let dec = decoder ?? self.decoder
+        return try dec.decode(T.self, from: data)
     }
+
+    func delete<T: Decodable>(
+        _ path: String,
+        authorized: Bool = false,
+        decoder: JSONDecoder? = nil
+    ) async throws -> T {
+        let req = try request(path, method: "DELETE", authorized: authorized)
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        try ensureOK(resp)
+        let dec = decoder ?? self.decoder
+        // handle empty body
+        let payload = data.isEmpty ? Data("{}".utf8) : data
+        return try dec.decode(T.self, from: payload)
+    }
+
 }
 
 private struct AnyEncodable: Encodable {
@@ -109,15 +135,6 @@ private func ensureOK(_ resp: URLResponse, data: Data? = nil) throws {
 }
 
 extension APIClient {
-    func delete<T: Decodable>(_ path: String, authorized: Bool = false) async throws -> T {
-        let req = try request(path, method: "DELETE", authorized: authorized)
-        let (data, resp) = try await URLSession.shared.data(for: req)
-        try ensureOK(resp)
-        return try decoder.decode(T.self, from: data.isEmpty ? Data("{}".utf8) : data)
-    }
-}
-
-extension APIClient {
     func createCourt(_ body: CreateCourtRequest) async throws -> Court {
         try await post("courts", body: body, authorized: true)
     }
@@ -129,4 +146,21 @@ extension APIClient {
     }
 }
 
+extension JSONDecoder {
+    static let iso8601Zulu: JSONDecoder = {
+        let d = JSONDecoder()
+        d.dateDecodingStrategy = .iso8601
+        return d
+    }()
+}
 
+extension APIClient {
+    func getTimeslots(courtId: Int, date: String, onlyFree: Bool = true) async throws -> [Timeslot] {
+        try await get("courts/\(courtId)/timeslots?date=\(date)&onlyFree=\(onlyFree)", authorized: true,
+                      decoder: .iso8601Zulu)
+    }
+
+    func createReservation(_ body: CreateReservationRequest) async throws -> ReservationDTO {
+        try await post("reservations", body: body, authorized: true, decoder: .iso8601Zulu)
+    }
+}

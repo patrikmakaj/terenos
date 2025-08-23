@@ -4,26 +4,34 @@
     "Localizable": [
       {
         "comment": "",
-        "key": "Datum",
+        "key": "Date",
         "location": {
           "startingColumn": 24,
-          "startingLine": 12
+          "startingLine": 15
         }
       },
       {
         "comment": "",
-        "key": "%@ – %@",
+        "key": "Reserve",
         "location": {
-          "startingColumn": 26,
-          "startingLine": 20
+          "startingColumn": 28,
+          "startingLine": 31
         }
       },
       {
         "comment": "",
-        "key": "Neaktivan",
+        "key": "Available",
         "location": {
           "startingColumn": 41,
-          "startingLine": 21
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inactive",
+        "location": {
+          "startingColumn": 55,
+          "startingLine": 26
         }
       }
     ]

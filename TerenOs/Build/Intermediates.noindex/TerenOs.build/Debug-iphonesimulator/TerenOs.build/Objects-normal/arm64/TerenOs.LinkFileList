@@ -1,4 +1,5 @@
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/ContentView.o
+/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/TimeslotsView.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/AuthModels.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/RegisterView.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/AuthStore.o
@@ -11,6 +12,8 @@
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/Court.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/APIClient.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.o
+/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailViewModel.o
+/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/TimeslotsViewModel.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/LoginView.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/LoginViewModel.o
 /Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.o

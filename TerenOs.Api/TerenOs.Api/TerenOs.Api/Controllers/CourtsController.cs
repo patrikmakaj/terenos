@@ -131,6 +131,23 @@ namespace TerenOs.Api.Controllers
             await _context.SaveChangesAsync();
             return NoContent();
         }
+        
+        [HttpGet("courts/{courtId}/timeslots")]
+        public async Task<ActionResult<IEnumerable<Timeslot>>> GetSlots(
+            int courtId, [FromQuery] DateOnly? date, [FromQuery] bool onlyFree = true)
+        {
+            var q = _context.Timeslots.AsNoTracking().Where(t => t.CourtId == courtId && t.Active);
+            if (date is { } d)
+            {
+                var from = d.ToDateTime(new TimeOnly(0,0), DateTimeKind.Utc);
+                var to   = d.AddDays(1).ToDateTime(new TimeOnly(0,0), DateTimeKind.Utc);
+                q = q.Where(t => t.Start >= from && t.Start < to);
+            }
+            if (onlyFree)
+                q = q.Where(t => !_context.Reservations.Any(r => r.TimeslotId == t.Id && r.Status != "Cancelled"));
+            return Ok(await q.OrderBy(t => t.Start).ToListAsync());
+        }
+
 
         // Helpers
 

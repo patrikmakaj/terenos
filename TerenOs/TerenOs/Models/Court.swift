@@ -28,8 +28,21 @@ struct Court: Identifiable, Decodable {
 
 struct Timeslot: Identifiable, Decodable {
     let id: Int
+    let courtId: Int
     let start: Date
     let end: Date
     let active: Bool
+}
+
+struct CreateReservationRequest: Encodable {
+    let timeslotId: Int
+}
+
+struct ReservationDTO: Decodable {
+    let id: Int
+    let timeslotId: Int
     let courtId: Int
+    let start: Date
+    let end: Date
+    let status: String
 }
