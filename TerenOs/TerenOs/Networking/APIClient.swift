@@ -117,3 +117,16 @@ extension APIClient {
     }
 }
 
+extension APIClient {
+    func createCourt(_ body: CreateCourtRequest) async throws -> Court {
+        try await post("courts", body: body, authorized: true)
+    }
+    func generateTimeslots(courtId: Int, _ body: GenerateTimeslotsRequest) async throws -> [Timeslot] {
+        try await post("courts/\(courtId)/generate-timeslots", body: body, authorized: true)
+    }
+    func getTimeslots(courtId: Int, dateISO: String) async throws -> [Timeslot] {
+        try await get("courts/\(courtId)/timeslots?date=\(dateISO)", authorized: false)
+    }
+}
+
+

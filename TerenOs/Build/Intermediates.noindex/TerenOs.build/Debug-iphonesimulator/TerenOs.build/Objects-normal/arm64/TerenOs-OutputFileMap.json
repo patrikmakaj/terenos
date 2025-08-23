@@ -95,6 +95,16 @@
     "swift-dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsViewModel.swiftdeps",
     "swiftmodule" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsViewModel~partial.swiftmodule"
   },
+  "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/ViewModels/CreateCourtViewModel.swift" : {
+    "const-values" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.swiftconstvalues",
+    "dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.d",
+    "diagnostics" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.dia",
+    "index-unit-output-path" : "/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.o",
+    "llvm-bc" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.bc",
+    "object" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.o",
+    "swift-dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel.swiftdeps",
+    "swiftmodule" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtViewModel~partial.swiftmodule"
+  },
   "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/ViewModels/LoginViewModel.swift" : {
     "const-values" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/LoginViewModel.swiftconstvalues",
     "dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/LoginViewModel.d",
@@ -115,6 +125,16 @@
     "swift-dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/RegisterViewModel.swiftdeps",
     "swiftmodule" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/RegisterViewModel~partial.swiftmodule"
   },
+  "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/CourtsDetailView.swift" : {
+    "const-values" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.swiftconstvalues",
+    "dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.d",
+    "diagnostics" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.dia",
+    "index-unit-output-path" : "/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.o",
+    "llvm-bc" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.bc",
+    "object" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.o",
+    "swift-dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView.swiftdeps",
+    "swiftmodule" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsDetailView~partial.swiftmodule"
+  },
   "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/CourtsView.swift" : {
     "const-values" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsView.swiftconstvalues",
     "dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsView.d",
@@ -124,6 +144,16 @@
     "object" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsView.o",
     "swift-dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsView.swiftdeps",
     "swiftmodule" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CourtsView~partial.swiftmodule"
+  },
+  "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/CreateCourtView.swift" : {
+    "const-values" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.swiftconstvalues",
+    "dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.d",
+    "diagnostics" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.dia",
+    "index-unit-output-path" : "/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.o",
+    "llvm-bc" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.bc",
+    "object" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.o",
+    "swift-dependencies" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView.swiftdeps",
+    "swiftmodule" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/CreateCourtView~partial.swiftmodule"
   },
   "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/LoginView.swift" : {
     "const-values" : "/Users/patrik/Documents/TerenOs/TerenOs/Build/Intermediates.noindex/TerenOs.build/Debug-iphonesimulator/TerenOs.build/Objects-normal/arm64/LoginView.swiftconstvalues",

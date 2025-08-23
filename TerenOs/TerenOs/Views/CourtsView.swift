@@ -25,19 +25,20 @@ struct CourtsView: View {
             .task { await vm.load() }
             .navigationTitle("Courts")
             .toolbar {
-                if auth.isAdmin {
+                if auth.role == "Admin" {
                     ToolbarItem(placement: .navigationBarTrailing) {
-                        Button {
-                            showAdd = true
+                        NavigationLink {
+                            CreateCourtView()
                         } label: {
                             Image(systemName: "plus")
                         }
                     }
                 }
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button("Log out") { auth.clear() }
                 }
             }
+
             .sheet(isPresented: $showAdd) {
                 AddCourtSheet { name, loc, desc, active in
                     Task {

@@ -18,7 +18,24 @@ final class CourtsViewModel: ObservableObject {
 
     func addCourt(name: String, location: String, description: String, active: Bool) async -> Bool {
         do {
-            let body = CreateCourtRequest(name: name, location: location, description: description, active: active)
+            let df = DateFormatter()
+            df.calendar = Calendar(identifier: .gregorian)
+            df.locale = Locale(identifier: "en_US_POSIX")
+            df.dateFormat = "yyyy-MM-dd"
+            let start = df.string(from: Date())
+
+            let body = CreateCourtRequest(
+                name: name,
+                location: location,
+                description: description,
+                active: active,
+                openFrom: "08:00",
+                openTo: "22:00",
+                slotMinutes: 60,
+                startDate: start,
+                days: 14
+            )
+
             let created: Court = try await APIClient.shared.post("courts", body: body, authorized: true)
             courts.append(created)
             return true
@@ -27,6 +44,8 @@ final class CourtsViewModel: ObservableObject {
             return false
         }
     }
+
+
 
     func deleteCourt(at offsets: IndexSet) async {
         for index in offsets {
