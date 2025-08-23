@@ -1,18 +1,24 @@
 import SwiftUI
 
 struct CourtsView: View {
+    @EnvironmentObject var auth: AuthStore
     @StateObject var vm = CourtsViewModel()
+
     var body: some View {
         NavigationStack {
-            List(vm.courts) { c in
-                VStack(alignment: .leading) {
-                    Text(c.name).font(.headline)
-                    Text("\(c.location) • \(c.description)").font(.subheadline)
+            List(vm.courts) { court in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(court.name).font(.headline)
+                    Text(court.location).font(.subheadline).foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle("Courts")
             .task { await vm.load() }
-            .overlay { if vm.loading { ProgressView() } }
+            .navigationTitle("Courts")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Log out") { auth.clear() }
+                }
+            }
         }
     }
 }

@@ -65,8 +65,8 @@ final class APIClient {
             req.httpBody = try encoder.encode(AnyEncodable(body))
         }
         if authorized {
-            guard !AuthStore.shared.token.isEmpty else { throw APIError.noToken }
-            let token = AuthStore.shared.token
+            let token = AuthStore.shared.token ?? ""
+            guard !token.isEmpty else { throw APIError.noToken }
             req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
         return req
@@ -97,3 +97,14 @@ private struct AnyEncodable: Encodable {
     init<T: Encodable>(_ wrapped: T) { encodeFunc = wrapped.encode }
     func encode(to encoder: Encoder) throws { try encodeFunc(encoder) }
 }
+
+private func ensureOK(_ resp: URLResponse, data: Data? = nil) throws {
+    let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+    if !(200..<300).contains(code) {
+        if let data, let s = String(data: data, encoding: .utf8) {
+            print("❌ HTTP \(code): \(s)")
+        }
+        throw APIError.badStatus(code)
+    }
+}
+

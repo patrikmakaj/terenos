@@ -4,26 +4,32 @@ struct LoginView: View {
     @StateObject var vm = LoginViewModel()
 
     var body: some View {
-        VStack(spacing: 16) {
-            TextField("Email", text: $vm.email)
-                .modifier(EmailFieldStyle())
+        NavigationStack {
+            VStack(spacing: 16) {
+                TextField("Email", text: $vm.email)
+                    .modifier(EmailFieldStyle())
 
-            SecureField("Password", text: $vm.password)
-                .modifier(RoundedTextFieldStyle())
+                SecureField("Password", text: $vm.password)
+                    .modifier(RoundedTextFieldStyle())
 
-            Button {
-                Task { await vm.submit() }
-            } label: {
-                if vm.loading { ProgressView() } else { Text("Login") }
+                Button {
+                    Task { await vm.submit() }
+                } label: {
+                    if vm.loading { ProgressView() } else { Text("Login") }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(vm.email.isEmpty || vm.password.isEmpty || vm.loading)
+
+                if let e = vm.error {
+                    Text(e).foregroundColor(.red).font(.footnote)
+                }
+
+                NavigationLink("Register", destination: RegisterView())
+                    .padding(.top, 8)
             }
-            .buttonStyle(.borderedProminent)
-            .disabled(vm.email.isEmpty || vm.password.isEmpty || vm.loading)
-
-            if let e = vm.error {
-                Text(e).foregroundColor(.red).font(.footnote)
-            }
+            .padding()
+            .navigationTitle("Sign in")
         }
-        .padding()
     }
 }
 

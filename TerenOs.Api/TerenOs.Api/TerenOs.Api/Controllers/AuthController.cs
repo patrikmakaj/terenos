@@ -26,8 +26,9 @@ namespace TerenOs.Api.Controllers
             _cfg = cfg;
         }
 
+        [AllowAnonymous]
         [HttpPost("register")]
-        public async Task<IActionResult> Register(RegisterRequest req, CancellationToken ct)
+        public async Task<ActionResult<AuthResponse>> Register(RegisterRequest req, CancellationToken ct)
         {
             var emailTaken = await _db.Users.AnyAsync(u => u.Email == req.Email, ct);
             if (emailTaken) return BadRequest("Email already in use.");
@@ -45,8 +46,10 @@ namespace TerenOs.Api.Controllers
             _db.Users.Add(user);
             await _db.SaveChangesAsync(ct);
 
-            return CreatedAtAction(nameof(Register), new { id = user.Id }, new { user.Id, user.Username, user.Email });
+            var (token, exp) = IssueJwt(user);
+            return Ok(new AuthResponse(token, exp, user.Role, user.Id, user.Username, user.Username, user.Email));
         }
+
 
         [AllowAnonymous]
         [HttpPost("login")]

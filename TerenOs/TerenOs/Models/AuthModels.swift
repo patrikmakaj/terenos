@@ -14,3 +14,11 @@ struct AuthResponse: Codable {
     let username: String
     let email: String
 }
+
+struct RegisterRequest: Encodable {
+    let fullName: String?
+    let username: String
+    let email: String
+    let password: String
+}
+

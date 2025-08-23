@@ -7,15 +7,15 @@
         "key": "Courts",
         "location": {
           "startingColumn": 30,
-          "startingLine": 13
+          "startingLine": 16
         }
       },
       {
         "comment": "",
-        "key": "%@ • %@",
+        "key": "Log out",
         "location": {
-          "startingColumn": 26,
-          "startingLine": 10
+          "startingColumn": 28,
+          "startingLine": 19
         }
       }
     ]
