@@ -108,3 +108,12 @@ private func ensureOK(_ resp: URLResponse, data: Data? = nil) throws {
     }
 }
 
+extension APIClient {
+    func delete<T: Decodable>(_ path: String, authorized: Bool = false) async throws -> T {
+        let req = try request(path, method: "DELETE", authorized: authorized)
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        try ensureOK(resp)
+        return try decoder.decode(T.self, from: data.isEmpty ? Data("{}".utf8) : data)
+    }
+}
+

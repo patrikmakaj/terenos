@@ -7,7 +7,7 @@
         "key": "Courts",
         "location": {
           "startingColumn": 30,
-          "startingLine": 16
+          "startingLine": 26
         }
       },
       {
@@ -15,7 +15,63 @@
         "key": "Log out",
         "location": {
           "startingColumn": 28,
-          "startingLine": 19
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "New Court",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 78
+        }
+      },
+      {
+        "comment": "",
+        "key": "Name",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 72
+        }
+      },
+      {
+        "comment": "",
+        "key": "Location",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 73
+        }
+      },
+      {
+        "comment": "",
+        "key": "Description",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 74
+        }
+      },
+      {
+        "comment": "",
+        "key": "Active",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 81
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 84
         }
       }
     ]

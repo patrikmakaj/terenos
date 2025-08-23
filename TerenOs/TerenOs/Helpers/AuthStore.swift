@@ -3,20 +3,26 @@ import SwiftUI
 final class AuthStore: ObservableObject {
     static let shared = AuthStore()
 
-    @AppStorage("accessToken") var token: String?   // ← opcionalno
-    @AppStorage("userRole")    var role:  String?
+    @AppStorage("accessToken") var token: String = ""
+    @AppStorage("userRole")    var role: String = ""
 
-    var isAuthenticated: Bool { !(token ?? "").isEmpty }
+    @Published var isAuthenticated: Bool = false
+
+    var isAdmin: Bool { role == "Admin" }
+
+    init() {
+        isAuthenticated = !token.isEmpty
+    }
 
     func set(token: String, role: String) {
         self.token = token
         self.role  = role
-        objectWillChange.send()
+        isAuthenticated = !token.isEmpty
     }
 
     func clear() {
-        token = nil
-        role  = nil
-        objectWillChange.send()
+        token = ""
+        role  = ""
+        isAuthenticated = false
     }
 }

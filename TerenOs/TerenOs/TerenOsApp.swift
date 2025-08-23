@@ -6,11 +6,17 @@ struct TerenOsApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(auth)
+            if auth.isAuthenticated {
+                CourtsView()
+                    .environmentObject(auth)
+            } else {
+                LoginView()
+                    .environmentObject(auth)
+            }
         }
     }
 }
+
 
 private struct RootView: View {
     @EnvironmentObject var auth: AuthStore
