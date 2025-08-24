@@ -1,0 +1,64 @@
+{
+  "source": "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/CourtsDetailView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Try another date.",
+        "location": {
+          "startingColumn": 121,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "Date",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 20
+        }
+      },
+      {
+        "comment": "",
+        "key": "No timeslots",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 26
+        }
+      },
+      {
+        "comment": "",
+        "key": "Reserve",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 38
+        }
+      },
+      {
+        "comment": "",
+        "key": "Available",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Inactive",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Day",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 47
+        }
+      }
+    ]
+  },
+  "version": 1
+}
