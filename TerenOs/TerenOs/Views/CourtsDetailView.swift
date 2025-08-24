@@ -42,6 +42,11 @@ struct CourtDetailView: View {
                         .disabled(!t.active || vm.loading)
                     }
                 }
+                .toolbar {
+                    if AuthStore.shared.isAdmin {
+                        NavigationLink("Day", destination: AdminDayView(court: court))
+                    }
+                }
                 .overlay {
                     if vm.loading { ProgressView().scaleEffect(1.2) }
                 }

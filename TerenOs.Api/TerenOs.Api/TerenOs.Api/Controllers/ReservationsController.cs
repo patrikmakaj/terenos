@@ -148,5 +148,67 @@ public async Task<IActionResult> CancelReservation(int id)
     return NoContent();
 }
 
+[HttpGet("mine")]
+[Authorize]
+public async Task<ActionResult<IEnumerable<object>>> GetMyReservations(CancellationToken ct)
+{
+    var uidStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    if (!int.TryParse(uidStr, out var uid)) return Unauthorized();
+
+    var items = await _context.Reservations
+        .AsNoTracking()
+        .Include(r => r.Court)
+        .Include(r => r.Timeslot)
+        .Where(r => r.UserId == uid && r.Status != "Cancelled")
+        .OrderByDescending(r => r.CreatedAt)
+        .Select(r => new {
+            r.Id,
+            r.Status,
+            r.CreatedAt,
+            Court = new { r.CourtId, r.Court.Name, r.Court.Location },
+            Timeslot = new { r.TimeslotId, r.Timeslot.Start, r.Timeslot.End }
+        })
+        .ToListAsync(ct);
+
+    return Ok(items);
+}
+
+public record AdminSlotDto(
+    int Id, DateTime Start, DateTime End, bool Active, int CourtId,
+    bool IsReserved, int? UserId, string? Username, string? Email);
+
+[HttpGet("{courtId}/day")]
+[Authorize(Roles = "Admin")]
+public async Task<ActionResult<IEnumerable<AdminSlotDto>>> GetDayWithUsers(
+    int courtId, [FromQuery] DateOnly date, CancellationToken ct)
+{
+    var from = date.ToDateTime(new TimeOnly(0,0), DateTimeKind.Utc);
+    var to   = date.AddDays(1).ToDateTime(new TimeOnly(0,0), DateTimeKind.Utc);
+
+    var slots = await _context.Timeslots
+        .AsNoTracking()
+        .Where(t => t.CourtId == courtId && t.Active && t.Start >= from && t.Start < to)
+        .OrderBy(t => t.Start)
+        .Select(t => new {
+            t.Id, t.Start, t.End, t.Active, t.CourtId,
+            Res = _context.Reservations
+                .Where(r => r.TimeslotId == t.Id && r.Status != "Cancelled")
+                .Select(r => new { r.UserId, r.User.Username, r.User.Email })
+                .FirstOrDefault()
+        })
+        .ToListAsync(ct);
+
+    var result = slots.Select(s => new AdminSlotDto(
+        s.Id, s.Start, s.End, s.Active, s.CourtId,
+        IsReserved: s.Res != null,
+        UserId: s.Res?.UserId,
+        Username: s.Res?.Username,
+        Email: s.Res?.Email
+    ));
+
+    return Ok(result);
+}
+
+
     }
 }

@@ -18,9 +18,9 @@ final class TimeslotsViewModel: ObservableObject {
         error = nil
         do {
             let d = ymd.string(from: date)
-            slots = try await APIClient.shared.getTimeslots(courtId: courtId, dateISO: d, onlyFree: true)
+            slots = try await APIClient.shared.getTimeslots(courtId: courtId, date: d, onlyFree: true)
         } catch let APIError.badStatus(code) {
-            error = "Failed loading timeslots (HTTP \(code))."
+            self.error = "Failed loading timeslots (HTTP \(code))."
         } catch {
             self.error = "Failed loading timeslots."
         }

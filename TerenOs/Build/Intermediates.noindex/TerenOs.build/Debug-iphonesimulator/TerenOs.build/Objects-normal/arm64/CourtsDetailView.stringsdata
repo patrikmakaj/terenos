@@ -49,6 +49,14 @@
           "startingColumn": 59,
           "startingLine": 33
         }
+      },
+      {
+        "comment": "",
+        "key": "Day",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 47
+        }
       }
     ]
   },

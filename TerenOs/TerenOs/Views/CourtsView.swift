@@ -37,7 +37,16 @@ struct CourtsView: View {
                             Image(systemName: "plus")
                         }
                     }
+                } else {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        NavigationLink {
+                            MyReservationsView()
+                        } label: {
+                            Image(systemName: "calendar")
+                        }
+                    }
                 }
+
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("Log out") { auth.clear() }
                 }

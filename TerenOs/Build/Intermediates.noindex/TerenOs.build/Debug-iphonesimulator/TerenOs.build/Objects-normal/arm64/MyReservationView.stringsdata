@@ -1,0 +1,48 @@
+{
+  "source": "/Users/patrik/Documents/TerenOs/TerenOs/TerenOs/Views/MyReservationView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "My Reservations",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 20
+        }
+      },
+      {
+        "comment": "",
+        "key": "You don't have any reservations yet.",
+        "location": {
+          "startingColumn": 124,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "No reservations",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 13
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ – %@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 14
+        }
+      }
+    ]
+  },
+  "version": 1
+}
