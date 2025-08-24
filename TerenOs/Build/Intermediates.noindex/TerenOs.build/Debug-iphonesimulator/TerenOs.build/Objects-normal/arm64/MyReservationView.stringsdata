@@ -7,39 +7,87 @@
         "key": "My Reservations",
         "location": {
           "startingColumn": 26,
-          "startingLine": 20
+          "startingLine": 43
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel reservation?",
+        "location": {
+          "startingColumn": 16,
+          "startingLine": 48
         }
       },
       {
         "comment": "",
         "key": "You don't have any reservations yet.",
         "location": {
-          "startingColumn": 124,
-          "startingLine": 9
+          "startingColumn": 39,
+          "startingLine": 13
         }
       },
       {
         "comment": "",
         "key": "No reservations",
         "location": {
-          "startingColumn": 40,
-          "startingLine": 9
+          "startingColumn": 21,
+          "startingLine": 11
         }
       },
       {
         "comment": "",
         "key": "%@ • %@",
         "location": {
-          "startingColumn": 30,
-          "startingLine": 13
+          "startingColumn": 38,
+          "startingLine": 20
         }
       },
       {
         "comment": "",
         "key": "%@ – %@",
         "location": {
-          "startingColumn": 30,
-          "startingLine": 14
+          "startingColumn": 38,
+          "startingLine": 21
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "Keep",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 51
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel reservation",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 53
+        }
+      },
+      {
+        "comment": "",
+        "key": "",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 61
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@\n%@ – %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 59
         }
       }
     ]

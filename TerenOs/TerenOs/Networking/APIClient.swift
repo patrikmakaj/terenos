@@ -112,12 +112,21 @@ final class APIClient {
     private func ensureOK(_ resp: URLResponse, data: Data?) throws {
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         if !(200..<300).contains(code) {
+            #if DEBUG
             if let data, let s = String(data: data, encoding: .utf8) {
                 print("❌ HTTP \(code): \(s)")
+            }
+            #endif
+            if code == 401 {
+                awaitMain { AuthStore.shared.clear() }
             }
             throw APIError.badStatus(code)
         }
     }
+    private func awaitMain(_ block: @escaping () -> Void) {
+        if Thread.isMainThread { block() } else { DispatchQueue.main.async { block() } }
+    }
+
     
     private func logRequest(_ req: URLRequest) {
         print("➡️ \(req.httpMethod ?? "GET") \(req.url?.absoluteString ?? "")")
@@ -264,7 +273,20 @@ extension APIClient {
         return try decoder.decode([AdminSlot].self, from: data)
     }
 
+}
 
+extension APIClient {
+    func postNoContent(_ path: String, body: some Encodable = EmptyBody(),
+                       authorized: Bool = false) async throws {
+        var req = try request(path, method: "POST", body: body, authorized: authorized)
+        let (_, resp) = try await URLSession.shared.data(for: req)
+        try ensureOK(resp, data: nil)
+    }
+    private struct EmptyBody: Encodable {}
+}
 
-
+extension APIClient {
+    func cancelReservation(id: Int) async throws {
+        try await postNoContent("reservations/\(id)/cancel", authorized: true)
+    }
 }

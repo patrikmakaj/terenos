@@ -132,22 +132,6 @@ public async Task<ActionResult<ReservationDto>> GetReservation(int id)
     };
 }
 
-// (opcionalno) otkazivanje
-[HttpPost("reservations/{id}/cancel")]
-[Authorize]
-public async Task<IActionResult> CancelReservation(int id)
-{
-    var uid = int.Parse(User.FindFirst("uid")!.Value);
-    var r = await _context.Reservations.FindAsync(id);
-    if (r is null) return NotFound();
-    if (r.UserId != uid && !User.IsInRole("Admin")) return Forbid();
-
-    if (r.Status == "Cancelled") return NoContent();
-    r.Status = "Cancelled";
-    await _context.SaveChangesAsync();
-    return NoContent();
-}
-
 [HttpGet("mine")]
 [Authorize]
 public async Task<ActionResult<IEnumerable<object>>> GetMyReservations(CancellationToken ct)
@@ -207,6 +191,30 @@ public async Task<ActionResult<IEnumerable<AdminSlotDto>>> GetDayWithUsers(
     ));
 
     return Ok(result);
+}
+
+// ReservationsController.cs
+[HttpPost("{id}/cancel")]
+[Authorize]
+public async Task<IActionResult> CancelReservation(int id)
+{
+    var uidStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    if (!int.TryParse(uidStr, out var uid)) return Unauthorized();
+
+    var r = await _context.Reservations.FindAsync(id);
+    if (r is null) return NotFound();
+
+    // samo vlasnik ili admin
+    if (r.UserId != uid && !User.IsInRole("Admin")) return Forbid();
+
+    if (r.Status == "Cancelled") return NoContent();
+
+    var ts = await _context.Timeslots.FindAsync(r.TimeslotId);
+    if (ts!.Start <= DateTime.UtcNow) return BadRequest("Too late to cancel.");
+
+    r.Status = "Cancelled";
+    await _context.SaveChangesAsync();
+    return NoContent();
 }
 
 
